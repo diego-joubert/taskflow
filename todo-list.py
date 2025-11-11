@@ -41,7 +41,32 @@ def ver_tareas(lista):
         print(tarea.nombre.center(47) + "  |" + tarea.estado.center(47))
 
 
+def modificar_tarea(tarea, nuevo_nombre="", cambiar_estado=False):
+    """Modifica una tarea. Esto es, cambia su nombre o su estado (ya sea marcarla como completada o dejarla pendiente).
+
+    Args:
+        tarea (Tarea): La tarea a modificar
+        nuevo_nombre (str, optional): Nuevo nombre que tendra la tarea. Defaults to ''.
+        cambiar_estado (bool, optional): Decidir si cambiar o no el estado (marcar o desmarcar). Defaults to False.
+    """
+
+    if cambiar_estado:
+        tarea.estado = "completado" if tarea.estado == "pendiente" else "pendiente"
+
+    # Renombrar si se especifica un nombre diferente
+    if nuevo_nombre and nuevo_nombre != tarea.nombre:
+        tarea.nombre = nuevo_nombre
+
+
 tareas = []
 agregar_tarea(tareas, "Hacer algo")
 agregar_tarea(tareas, "Hacer algo mas")
+ver_tareas(tareas)
+
+# Marcar como completada
+modificar_tarea(tareas[0], cambiar_estado=True)
+ver_tareas(tareas)
+
+# Cambiar nombre
+modificar_tarea(tareas[1], "Hacer algo diferente")
 ver_tareas(tareas)
