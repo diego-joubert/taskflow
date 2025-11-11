@@ -58,6 +58,23 @@ def modificar_tarea(tarea, nuevo_nombre="", cambiar_estado=False):
         tarea.nombre = nuevo_nombre
 
 
+def eliminar_tarea(lista, tarea):
+    """Elimina una tarea de la lista
+
+    Args:
+        lista (list): Lista de tareas
+        tarea (Tarea): Tarea a eliminar
+    """
+
+    if len(lista) == 0:
+        print(
+            "La lista esta vacia. Asegurese de añadir al menos una tarea antes de eliminar nada."
+        )
+        return
+
+    lista.remove(tarea)
+
+
 tareas = []
 agregar_tarea(tareas, "Hacer algo")
 agregar_tarea(tareas, "Hacer algo mas")
@@ -69,4 +86,11 @@ ver_tareas(tareas)
 
 # Cambiar nombre
 modificar_tarea(tareas[1], "Hacer algo diferente")
+ver_tareas(tareas)
+
+agregar_tarea(tareas, "Algo nuevo para hacer")
+
+# Eliminamos la primera tarea
+eliminar_tarea(tareas, tareas[0])
+
 ver_tareas(tareas)
