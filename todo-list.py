@@ -5,9 +5,6 @@ class Tarea:
         self.nombre = nombre
         self.estado = "pendiente"
 
-    def __str__(self):
-        return f"{self.nombre}"
-
 
 def agregar_tarea(lista, nombre_tarea):
     """Agrega una tarea a la lista
@@ -25,7 +22,26 @@ def agregar_tarea(lista, nombre_tarea):
     lista.append(Tarea(nombre_tarea))
 
 
+def ver_tareas(lista):
+    """Renderiza y muestra las tareas en un formato legible
+
+    Args:
+        lista (list): Lista de tareas
+    """
+
+    if len(lista) == 0:
+        print("La lista esta vacia. No hay tareas para mostrar.")
+        return
+
+    print("Tareas".center(100, "-"))
+    print("Nombre".center(47) + "  |" + "Estado".center(47))
+    print("-" * 100)
+
+    for tarea in lista:
+        print(tarea.nombre.center(47) + "  |" + tarea.estado.center(47))
+
+
 tareas = []
 agregar_tarea(tareas, "Hacer algo")
 agregar_tarea(tareas, "Hacer algo mas")
-print(tareas)
+ver_tareas(tareas)
