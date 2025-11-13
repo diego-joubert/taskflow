@@ -24,23 +24,43 @@ def agregar_tarea(lista, nombre_tarea):
     print("Tarea agregada con exito.")
 
 
-def ver_tareas(lista):
+def ver_tareas(lista, filtro="todas"):
     """Renderiza y muestra las tareas en un formato legible
 
     Args:
         lista (list): Lista de tareas
+        filtro (str): Especifica un filtro para mostar las tareas
     """
 
     if len(lista) == 0:
         print("La lista esta vacia. No hay tareas para mostrar.")
         return
 
-    print("Tareas".center(100, "-"))
-    print("Nombre".center(47) + "  |" + "Estado".center(47))
-    print("-" * 100)
+    if filtro == "todas":
+        print("Tareas".center(100, "-"))
+        print("Nombre".center(47) + "  |" + "Estado".center(47))
+        print("-" * 100)
 
-    for tarea in lista:
-        print(tarea.nombre.center(47) + "  |" + tarea.estado.center(47))
+        for tarea in lista:
+            print(tarea.nombre.center(47) + "  |" + tarea.estado.center(47))
+
+    elif filtro == "pendientes":
+        print("Tareas pendientes".center(100, "-"))
+        print("Nombre".center(47))
+        print("-" * 100)
+
+        for tarea in lista:
+            if tarea.estado == "pendiente":
+                print(tarea.nombre.center(47))
+
+    else:
+        print("Tareas completadas".center(100, "-"))
+        print("Nombre".center(47))
+        print("-" * 100)
+
+        for tarea in lista:
+            if tarea.estado == "completado":
+                print(tarea.nombre.center(47))
 
 
 def modificar_tarea(tarea, nuevo_nombre="", cambiar_estado=False):
@@ -120,12 +140,13 @@ while True:
     print("2. Eliminar una tarea existente")
     print("3. Modificar una tarea")
     print("4. Ver las tareas")
-    print("5. Salir")
+    print("5. Filtrar tareas")
+    print("6. Salir")
 
     try:
         opcion = int(input("\nElija una opcion: "))
     except ValueError:
-        print("\nDebe ingresar un numero entero entre 1 y 4.")
+        print("\nDebe ingresar un numero entero entre 1 y 6")
 
     match (opcion):
         case 1:
@@ -155,6 +176,23 @@ while True:
         case 4:
             ver_tareas(tareas)
         case 5:
+            print("¿Que tipo de tareas desea filtrar?")
+            print("1. Pendientes")
+            print("2. Completadas")
+            print("3. Todas")
+
+            try:
+                tipo_filtro = int(input("\nElija una opcion: "))
+            except ValueError:
+                print("Solo puede elegir entre 1, 2 y 3.")
+
+            if tipo_filtro == 1:
+                ver_tareas(tareas, filtro="pendientes")
+            elif tipo_filtro == 2:
+                ver_tareas(tareas, filtro="completadas")
+            else:
+                ver_tareas(tareas)
+        case 6:
             break
         case _:
-            print("\nDebe ingresar un numero entero entre 1 y 4.")
+            print("\nDebe ingresar un numero entero entre 1 y 6.")
