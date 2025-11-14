@@ -1,9 +1,66 @@
+# -*- coding=utf-8 -*-
+import os, json, logging, time
+
+# Configurar el logging
+logging.basicConfig(filename="tasks.log", level=logging.INFO)
+
+# Archivo externo para persistencia
+FILE = "tasks_data.json"
+
+
 class Tarea:
     """Clase de datos para las tareas"""
 
     def __init__(self, nombre):
         self.nombre = nombre
         self.estado = "pendiente"
+
+
+def cargar_datos(filename):
+    """Carga datos desde un archivo externo y devuelve una lista con los datos
+
+    Args:
+        filename (str): Nombre del archivo donde estan los datos. Por defecto, si el archivo no existe, se crea.
+    """
+
+    if not os.path.exists(filename):
+        f = open(filename, "w")
+        f.close()
+        del f
+        return []
+
+    with open(filename, "r", encoding="utf-8") as f:
+        # Convertir diccionarios a instancias de Tarea.
+        python_list = []
+
+        json_data = json.load(f)
+
+        for obj in json_data:
+            tarea = Tarea(obj["nombre"])
+            tarea.estado = obj["estado"]
+            python_list.append(tarea)
+
+        logging.info(f"Datos cargados. Date: {time.strftime("%B %d, %Y, %H:%M")}")
+        return python_list
+
+
+def guardar_datos(lista, filename):
+    """Guarda los datos de la lista en un fichero externo.
+
+    Args:
+        lista (list): La lista que contiene los datos
+        filename (str): Nombre del archivo donde seran guardados los datos
+    """
+    if os.path.exists(filename) and os.path.isfile(filename):
+        with open(filename, "w", encoding="utf-8") as f:
+            # Construir una lista de objetos serializables a JSON
+            json_list = []
+
+            for tarea in lista:
+                json_list.append({"nombre": tarea.nombre, "estado": tarea.estado})
+
+            json.dump(json_list, f)
+            logging.info(f"Datos guardados. Date: {time.strftime("%B %d, %Y, %H:%M")}")
 
 
 def agregar_tarea(lista, nombre_tarea):
@@ -128,7 +185,8 @@ def find(lista, name):
     print("No se ha podido encontrar la tarea")
 
 
-tareas = []
+# Cargar datos al inicializar
+tareas = cargar_datos(FILE)
 
 # ------------- Interfaz de Usuario ------------------
 
@@ -196,3 +254,6 @@ while True:
             break
         case _:
             print("\nDebe ingresar un numero entero entre 1 y 6.")
+
+# Guardar al terminar de modificar
+guardar_datos(tareas, FILE)
