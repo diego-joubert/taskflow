@@ -24,7 +24,7 @@ def cargar_datos(filename):
     """
 
     if not os.path.exists(filename):
-        f = open(filename, "w")
+        f = open(filename, "w", encoding="utf-8")
         f.close()
         del f
         return []
